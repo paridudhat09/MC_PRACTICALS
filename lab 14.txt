@@ -1,0 +1,87 @@
+
+
+
+
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Hello World!"
+        android:textSize="20sp" />
+
+    <CheckBox
+        android:id="@+id/checkbox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Change Font Size"
+        android:textSize="20sp" />
+
+    <ToggleButton
+        android:id="@+id/togglButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textOff="Increase Font Size"
+        android:textOn="Decrease Font Size" />
+
+    <Switch
+        android:id="@+id/switchBut"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Change Font Size"
+        android:textSize="20sp" />
+
+</LinearLayout>
+
+
+package com.bv.checkbox;
+
+import android.os.Bundle;
+import android.widget.TextView;
+import android.widget.CheckBox;
+import android.widget.ToggleButton;
+import android.widget.Switch;
+import android.widget.CompoundButton;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    TextView tv;
+    CheckBox cb;
+    ToggleButton tb;
+    Switch sw;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        tv = findViewById(R.id.textView);
+        cb = findViewById(R.id.checkbox);
+        tb = findViewById(R.id.togglButton);
+        sw = findViewById(R.id.switchBut);
+
+        cb.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            tv.setTextSize(isChecked ? 30 : 20);
+        });
+
+        tb.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            tv.setTextSize(isChecked ? 30 : 20);
+        });
+
+        sw.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            tv.setTextSize(isChecked ? 30 : 20);
+        });
+    }
+}
+
+
+
